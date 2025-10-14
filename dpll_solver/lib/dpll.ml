@@ -13,15 +13,15 @@ open List
 let filter_map filter list =
   let rec aux list ret =
     match list with
-    | []   -> ret
+    | []   -> List.rev ret
     | h::t -> match (filter h) with
       | None   -> aux t ret
       | Some e -> aux t (e::ret)
-  in aux list []
+  in aux list [];;
 
 (* Ceci est un exemple de test unitaire pour la fonction filter_map. *)
-let%test "filter_map" =
-  (filter_map (fun x -> if x mod 2 = 0 then Some (x * 2) else None) [1; 2; 3; 4]) = [8; 4]
+let %test "filter_map" =
+  (filter_map (fun x -> if x mod 2 = 0 then Some (x * 2) else None) [1; 2; 3; 4] = [4; 8]);;
 
 (* Voici d'autres exemples de tests unitaires dont vous pouvez vous inspirer pour tester vos fonctions. *)
 let rec big_list n acc =
@@ -58,8 +58,12 @@ let print_modele: resultat -> unit = function
    applique la simplification de l'ensemble des clauses en mettant
    le littéral l à vrai *)
 let simplifie l clauses =
-  (* à compléter *)
-  []
+  filter_map (fun list ->
+    if List.mem l list then None
+    else Some (List.filter (fun x -> x <> -l) list)
+  ) clauses;;
+
+let %test "simplifie 1" = simplifie 1 [[1; -2]; [-1; 3]; [-3; 2]] = [[3]; [-3; 2]];;
 
 (** solveur_split_rec : cnf -> interpretation -> resultat
    exemple d'utilisation de `simplifie' cette fonction ne doit pas être modifiée, sauf si vous changez 
