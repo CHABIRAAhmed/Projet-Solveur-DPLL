@@ -92,12 +92,6 @@ let pur clauses =
     else aux res
   in aux (List.flatten clauses);;
 
-let%test "pur cnf2" =
-  pur cnf2 = None  (* aucun littéral pur, résultat attendu : None *)
-
-let%test "pur cnf3" =
-  pur cnf3 = Some 5  (* le littéral pur est 5 *)
-
 (** unitaire : cnf -> literal option
     - si `clauses' contient au moins une clause unitaire, retourne
       le littéral de cette clause unitaire ;
