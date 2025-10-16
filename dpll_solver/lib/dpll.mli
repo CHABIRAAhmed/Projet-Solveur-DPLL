@@ -1,37 +1,24 @@
 
-(**  Les literaux sont représentés par des entiers. 
-    Un entier positif n représente le littéral n, 
-    un entier négatif -n représente le littéral ¬n.
-  *)
+(** Littéraux: entiers. n = variable vraie, -n = variable fausse. *)
 type literal 
-(** Une clause est une disjonction de littéraux. 
-    On la représente ici simplement par une liste. *)
+(** Clause: disjonction de littéraux (liste). *)
 type clause
-(** Une formule en CNF est une conjonction de clauses.
-    On la représente ici simplement par une liste de clauses. *)
+(** CNF: conjonction de clauses (liste de listes). *)
 type cnf 
 type interpretation 
 type resultat = Sat of interpretation | Unsat
 
-(** Cette fonction prend en argument une liste d'entiers et renvoie une cnf *)
+(** Conversion: liste de listes d'entiers -> cnf. *)
 val cnf_of_int_list_list : int list list -> cnf
 
-(** Cette fonction prend un argument un objet de type resulat et l'affiche à l'écran. *)
+(** Affiche SAT/UNSAT et, pour SAT, un modèle. *)
 val print_modele : resultat-> unit
 
-(** Cette fonction prend en argument une formule en CNF et renvoie 
-    une interprétation qui la satisfait si elle existe, ou Unsat sinon.
-    Cette fonction utilise l'algorithme naïf qui teste toutes les branchements possibles.
-    *)
+(** Solveur naïf par branchement (référence). *)
 val solveur_split : cnf -> resultat
 
-(** Cette fonction prend en argument une formule en CNF et renvoie 
-    une interprétation qui la satisfait si elle existe, ou Unsat sinon.
-    Cette fonction utilise l'algorithme DPLL.
-    *)
+(** Solveur DPLL avec propagation et split. *)
 val solveur_dpll : cnf -> resultat
 
-(** Cette fonction détecte s'il existe une clause unitaire dans la CNF.
-    Retourne Some literal si une clause unitaire existe, None sinon.
-    *)
+(** Détection d'une clause unitaire (taille 1). *)
 val unitaire : cnf -> literal option
