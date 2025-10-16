@@ -89,8 +89,12 @@ let solveur_split clauses = solveur_split_rec clauses []
       ce littéral ;
     - sinon renvoie None *)
 let pur clauses =
-  (* à compléter *)
-  0
+  let rec aux list =
+    match list with 
+    | [] -> None 
+    | a :: res -> if List.mem ((~-)a) list then Some a
+    else aux res
+  in aux (List.flatten clauses);;
 
 (** unitaire : cnf -> literal option
     - si `clauses' contient au moins une clause unitaire, retourne
