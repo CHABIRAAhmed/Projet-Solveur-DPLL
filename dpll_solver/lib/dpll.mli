@@ -30,3 +30,8 @@ val solveur_split : cnf -> resultat
     Cette fonction utilise l'algorithme DPLL.
     *)
 val solveur_dpll : cnf -> resultat
+
+(** Cette fonction détecte s'il existe une clause unitaire dans la CNF.
+    Retourne Some literal si une clause unitaire existe, None sinon.
+    *)
+val unitaire : cnf -> literal option
