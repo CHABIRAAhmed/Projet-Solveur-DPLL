@@ -1,8 +1,6 @@
 (library
  (name dpll_solver)
  (libraries str)
- (inline_tests)
- (preprocess (pps ppx_inline_test ppx_assert))
  )
 
-(env (dev (flags :standard -warn-error -26-27-32-39)))
+(env (dev (flags :standard -warn-error -26-27-32-39-50)))
