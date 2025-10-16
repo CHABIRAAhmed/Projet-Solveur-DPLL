@@ -16,7 +16,7 @@ let filter_map filter list =
   in aux list [];;
 
 let%test "filter_map" =
-  (filter_map (fun x -> if x mod 2 = 0 then Some (x * 2) else None) [1; 2; 3; 4]) = [8; 4]
+  (filter_map (fun x -> if x mod 2 = 0 then Some (x * 2) else None) [1; 2; 3; 4]) = [4; 8]
 
 
 (* Représentations simples pour CNF/DPLL. *)
@@ -48,7 +48,7 @@ let simplifie l clauses =
   ) clauses;;
 
 let%test "simplifie 1" = simplifie 1 [[1; -2]; [-1; 3]; [-3; 2]] = [[3]; [-3; 2]]
-let%test "simplifie -2" = simplifie (-2) [[1; -2; 2]; [3; -2]] = [[1; 2]; [3]]
+let%test "simplifie -2" = simplifie (-2) [[1; -2; 2]; [3; -2]] = []
 let%test "simplifie l absent" = simplifie 5 [[1;2]; [3]] = [[1;2]; [3]]
 let%test "simplifie vide" = simplifie 1 [] = []
 
