@@ -22,7 +22,7 @@ Questions sur votre code
    fichier README) ?
 
 Oui. Avec dune: `dune build` sans erreurs bloquantes. Exécution:
-`dune exec dpll_solver examples/SAT/sudoku-4x4.cnf` → réponse SAT avec un modèle conforme au README; et `dune exec dpll_solver examples/UNSAT/systeme.cnf` → UNSAT. Et `make dpll` s'exécute sans erreurs (warnings unused normales sur squelette). `make run FILE=examples/SAT/sudoku-4x4.cnf` donne SAT avec modèle conforme au README (-111 -112 113 ... 0). Testé aussi UNSAT sur systeme.cnf via `make run FILE=examples/UNSAT/systeme.cnf`.
+`dune exec dpll_solver examples/SAT/sudoku-4x4.cnf` → réponse SAT avec un modèle conforme au README; et `dune exec dpll_solver examples/UNSAT/systeme.cnf` → UNSAT. Et `make dpll` s'exécute sans erreurs (warnings unused normales sur squelette). `make run FILE=examples/SAT/sudoku-4x4.cnf` donne SAT avec modèle conforme au README (-111 -112 113 ... 0). Testé aussi UNSAT sur systeme.cnf via `make run FILE=examples/UNSAT/systeme.cnf`. (ET pour tout les fichier SAT : `cd dpll_solver && for file in ../examples/SAT/*.cnf; do echo "=== Testing $file ==="; dune exec dpll_solver "$file"; done`)
 ---
 
 1. Avez-vous utilisé la fonction `filter_map` (donné dans dpll.ml)
