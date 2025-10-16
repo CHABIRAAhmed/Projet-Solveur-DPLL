@@ -1,0 +1,4 @@
+(executable
+ (name test_unitaire)
+ (libraries dpll_solver)
+)

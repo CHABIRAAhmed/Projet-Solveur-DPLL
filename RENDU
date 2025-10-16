@@ -21,7 +21,8 @@ Questions sur votre code
    et que ensuite `./dpll sudoku-4x4.cnf` donne la réponse attendue (voir
    fichier README) ?
 
-**à remplir**
+Oui. Avec dune: `dune build` sans erreurs bloquantes. Exécution:
+`dune exec dpll_solver examples/SAT/sudoku-4x4.cnf` → réponse SAT avec un modèle conforme au README; et `dune exec dpll_solver examples/UNSAT/systeme.cnf` → UNSAT.
 
 ---
 
@@ -32,7 +33,10 @@ Questions sur votre code
    - Si non, expliquez en quelques phrases en français comment
      fonctionne votre implémentation de `simplifie`.
 
-**à remplir**
+Oui. Nous parcourons les clauses et:
+ - si une clause contient `l`, on la supprime (on renvoie `None`),
+ - sinon on renvoie la clause où toutes les occurrences de `-l` sont filtrées (`Some clause_simplifiée`).
+`filter_map` reconstruit efficacement la CNF en une seule passe.
 
 ---
 
@@ -45,7 +49,9 @@ Questions sur votre code
    comment ces fonctions auxiliaires sont utilisées dans votre
    implémentation de la fonction `unitaire`.
 
-**à remplir**
+Nous parcourons les clauses séquentiellement.
+ - Utilisation de `List.length` et `List.hd` pour détecter une clause de taille 1 et extraire son littéral (version simple). Une version équivalente par pattern matching (`| [l] :: _ -> Some l`) est possible et évite un calcul de longueur séparé.
+ - Une fonction récursive auxiliaire interne parcourt la liste jusqu’à trouver une clause unitaire.
 
 ---
 
@@ -54,7 +60,7 @@ Questions sur votre code
    quelques phrases en français comment ces fonctions auxiliaires sont
    utilisées dans votre implémentation de la fonction `pur`.
 
-**à remplir**
+Nous aplatissons la CNF (`List.flatten`) puis construisons une table de hachage des littéraux rencontrés (`Hashtbl`), ce qui permet de tester en O(1) amorti si `-l` apparaît. On retourne le premier littéral `l` tel que `-l` n’est pas présent. Cette approche est linéaire en temps et mémoire, simple et efficace.
 
 ---
 
@@ -62,17 +68,22 @@ Questions sur votre code
    `solveur_split` et `solveur_dpll_rec` ont un comportement
    différent, et expliquez les différences entre ces deux fonctions.
 
-**à remplir**
+Exemple: `[[1;2;3]; [-1;2;3]; [3]; [1;-2;-3]; [-1;-2;-3]; [-3]]`.
+`solveur_split` branche naïvement sans propagation, explore plus d’états.
+`solveur_dpll_rec` applique d’abord la propagation unitaire et les littéraux purs (réduction de la CNF), puis ne branche qu’ensuite. Il atteint donc plus rapidement la réponse (moins de backtracking).
 
 ---
 5. Quelle a été votre méthodologie de test ?
 
-**à remplir**
+Trois niveaux:
+ - Tests unitaires de fonctions intermédiaires (simplifie, unitaire, pur) sur des cas bords et cas typiques (avec ppx inline tests ou équivalents).
+ - Tests de bout en bout sur les instances de `examples/SAT` et `examples/UNSAT` (vérification du résultat attendu SAT/UNSAT; et pour SAT, vérification qu’un modèle satisfait la CNF).
+ - Tests de performance: mesure du temps sur plusieurs fichiers (boucles shell) et observation de l’impact de la propagation avant le branchement.
 
 ---
 6. Avez-vous d'autres remarques sur votre rendu ? (question optionnelle)
 
-**à remplir**
+Nous avons privilégié la clarté (code lisible, commentaires ciblés) et la correction (propagation avant split). Pour améliorer encore les performances, une heuristique de branchement « clause la plus courte » peut être ajoutée; l’architecture actuelle le permet facilement.
 
 ---
 
