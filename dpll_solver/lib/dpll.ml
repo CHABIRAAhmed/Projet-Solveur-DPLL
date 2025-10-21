@@ -73,15 +73,12 @@ let solveur_split clauses = solveur_split_rec clauses []
    Implémentation: table de hachage des littéraux pour tester -l en O(1) amorti.
    Complexité: O(T) temps/mémoire. *)
 let pur clauses =
-  (* Un littéral est pur si sa négation n'apparaît pas dans la formule. *)
-  let lits = List.flatten clauses in
-  let tbl = Hashtbl.create 97 in
-  List.iter (fun l -> Hashtbl.replace tbl l true) lits;
-  let rec find = function
-    | [] -> None
-    | l :: tl -> if Hashtbl.mem tbl (-l) then find tl else Some l
-  in
-  find lits
+  let rec aux list =
+    match list with 
+    | [] -> None 
+    | a :: res -> if List.mem ((~-)a) list then aux res
+                  else Some a
+  in aux (List.flatten clauses)
 
 (* unitaire: détecte une clause [l] et retourne l. O(#clauses). *)
 let unitaire clauses =
@@ -94,8 +91,7 @@ let unitaire clauses =
           Some (List.hd clause)
         else
           find_unitaire_clause rest
-  in
-  find_unitaire_clause clauses
+  in find_unitaire_clause clauses
 
 (* solveur_dpll_rec: DPLL avec propagation (unitaires, purs) puis split.
    - Propagation jusqu'au point fixe
