@@ -21,8 +21,8 @@ Questions sur votre code
    et que ensuite `./dpll sudoku-4x4.cnf` donne la réponse attendue (voir
    fichier README) ?
 
-Oui. Avec dune: `dune build` sans erreurs bloquantes. Exécution:
-`dune exec dpll_solver examples/SAT/sudoku-4x4.cnf` → réponse SAT avec un modèle conforme au README; et `dune exec dpll_solver examples/UNSAT/systeme.cnf` → UNSAT. Et `make dpll` s'exécute sans erreurs (warnings unused normales sur squelette). `make run FILE=examples/SAT/sudoku-4x4.cnf` donne SAT avec modèle conforme au README (-111 -112 113 ... 0). Testé aussi UNSAT sur systeme.cnf via `make run FILE=examples/UNSAT/systeme.cnf`. (ET pour tout les fichier SAT : `cd dpll_solver && for file in ../examples/SAT/*.cnf; do echo "=== Testing $file ==="; dune exec dpll_solver "$file"; done`)
+Oui. Nous l'avons testé Avec dune: `dune build` et ça marche sans erreurs bloquantes. Pour l'exécution nous avons recopié la commande: `dune exec dpll_solver ../examples/SAT/sudoku-4x4.cnf` et nous avons obtenu comme réponse SAT avec un modèle conforme au README.
+
 ---
 
 1. Avez-vous utilisé la fonction `filter_map` (donné dans dpll.ml)
@@ -33,9 +33,9 @@ Oui. Avec dune: `dune build` sans erreurs bloquantes. Exécution:
      fonctionne votre implémentation de `simplifie`.
 
 Oui. Nous parcourons les clauses et:
- - si une clause contient `l`, on la supprime (on renvoie `None`),
- - sinon on renvoie la clause où toutes les occurrences de `-l` sont filtrées (`Some clause_simplifiée`).
-`filter_map` reconstruit efficacement la CNF en une seule passe.
+ - si une clause contient `l`, elle est satisfaite et donc supprimée  (`None`),
+ - sinon nous renvoyons la clause où toutes les occurrences de `-l` sont filtrées (`Some clause_simplifiée`).
+Ainsi, `filter_map` reconstruit efficacement la CNF en une seule passe.
 
 ---
 
@@ -48,9 +48,7 @@ Oui. Nous parcourons les clauses et:
    comment ces fonctions auxiliaires sont utilisées dans votre
    implémentation de la fonction `unitaire`.
 
-Nous parcourons les clauses séquentiellement.
- - Utilisation de `List.length` et `List.hd` pour détecter une clause de taille 1 et extraire son littéral (version simple). Une version équivalente par pattern matching (`| [l] :: _ -> Some l`) est possible et évite un calcul de longueur séparé.
- - Une fonction récursive auxiliaire interne parcourt la liste jusqu’à trouver une clause unitaire.
+Nous parcourons les clauses séquentiellement en utilisant `List.length` et `List.hd` pour détecter une clause de taille 1 et extraire son littéral (respectivement), et nous avons utilisé tout ça dans Une fonction récursive auxiliaire interne qui parcourt la liste jusqu’à trouver une clause unitaire.
 
 ---
 
@@ -59,7 +57,7 @@ Nous parcourons les clauses séquentiellement.
    quelques phrases en français comment ces fonctions auxiliaires sont
    utilisées dans votre implémentation de la fonction `pur`.
 
-Nous aplatissons la CNF (`List.flatten`) puis construisons une table de hachage des littéraux rencontrés (`Hashtbl`), ce qui permet de tester en O(1) amorti si `-l` apparaît. On retourne le premier littéral `l` tel que `-l` n’est pas présent. Cette approche est linéaire en temps et mémoire, simple et efficace.
+Nous aplatissons la liste de clauses pour obtenir la liste de tous les littéraux en utilisant la fonction (`List.flatten`) puis nous utilisons une fonction auxiliaire récursive qui parcourt les littéraux un à un, ce qui permet de tester si le littéral opposé `-l` est présent quelque part dans la liste en utilisant la fonction (`List.mem`).
 
 ---
 
@@ -69,20 +67,20 @@ Nous aplatissons la CNF (`List.flatten`) puis construisons une table de hachage 
 
 Exemple: `[[1;2;3]; [-1;2;3]; [3]; [1;-2;-3]; [-1;-2;-3]; [-3]]`.
 `solveur_split` branche naïvement sans propagation, explore plus d’états.
-`solveur_dpll_rec` applique d’abord la propagation unitaire et les littéraux purs (réduction de la CNF), puis ne branche qu’ensuite. Il atteint donc plus rapidement la réponse (moins de backtracking).
+`solveur_dpll_rec` applique d’abord la propagation unitaire et les littéraux purs (réduction de la CNF), puis ne branche qu’ensuite. Il atteint donc plus rapidement la réponse.
 
 ---
 5. Quelle a été votre méthodologie de test ?
 
-Trois niveaux:
- - Tests unitaires de fonctions intermédiaires (simplifie, unitaire, pur) sur des cas bords et cas typiques (avec ppx inline tests ou équivalents).
+Deux niveaux:
+ - Tests unitaires de fonctions intermédiaires (simplifie, unitaire, pur) sur des cas bords et cas typiques.
  - Tests de bout en bout sur les instances de `examples/SAT` et `examples/UNSAT` (vérification du résultat attendu SAT/UNSAT; et pour SAT, vérification qu’un modèle satisfait la CNF).
- - Tests de performance: mesure du temps sur plusieurs fichiers (boucles shell) et observation de l’impact de la propagation avant le branchement.
 
 ---
 6. Avez-vous d'autres remarques sur votre rendu ? (question optionnelle)
 
-Nous avons privilégié la clarté (code lisible, commentaires ciblés) et la correction (propagation avant split). Pour améliorer encore les performances, une heuristique de branchement « clause la plus courte » peut être ajoutée; l’architecture actuelle le permet facilement.
+Nous avons privilégié la clarté (code lisible, commentaires ciblés) et la correction logique (propagation avant split). et une structure modulaire facilitant l’ajout futur d’heuristiques.
+Le code est stable, cohérent et prêt pour extension.
 
 ---
 

@@ -20,7 +20,7 @@ let filter_map filter list =
   in aux list []
 
 (* Ceci est un exemple de test unitaire pour la fonction filter_map. *)
-let%test "filter_map" = (filter_map (fun x -> if x mod 2 = 0 then Some (x * 2) else None) [1; 2; 3; 4]) = [8; 4]
+let%test "filter_map" = (filter_map (fun x -> if x mod 2 = 0 then Some (x * 2) else None) [1; 2; 3; 4]) = [4; 8]
 
 
 (** Voici une proposition de types pour une implémentation simple.

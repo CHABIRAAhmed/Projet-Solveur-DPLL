@@ -1,7 +1,7 @@
 (library
  (name dpll_solver)
+ (inline_tests)
  (libraries str)
-
  (preprocess (pps ppx_inline_test ppx_assert))
  )
 
