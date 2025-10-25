@@ -21,7 +21,25 @@ Questions sur votre code
    et que ensuite `./dpll sudoku-4x4.cnf` donne la réponse attendue (voir
    fichier README) ?
 
-Oui. Nous l'avons testé Avec dune: `dune build` et ça marche sans erreurs bloquantes. Pour l'exécution nous avons recopié la commande: `dune exec dpll_solver ../examples/SAT/sudoku-4x4.cnf` et nous avons obtenu comme réponse SAT avec un modèle conforme au README.
+Oui. Nous avons testé les deux méthodes (Make et Dune) et tout fonctionne parfaitement :
+
+**MÉTHODE MAKE (depuis la racine du projet) :**
+- Compilation : `make dpll` (équivaut à `cd dpll_solver && dune build`)
+- Tests unitaires : `make test` (équivaut à `cd dpll_solver && dune test`)
+- Exécution : `make run FILE=examples/SAT/sudoku-4x4.cnf` (équivaut à `cd dpll_solver && dune exec dpll_solver ../examples/SAT/sudoku-4x4.cnf`)
+- Nettoyage : `make clean` (équivaut à `cd dpll_solver && dune clean`)
+
+**MÉTHODE DUNE (depuis le dossier dpll_solver) :**
+- Compilation : `dune build`
+- Tests unitaires : `dune test`
+- Exécution : `dune exec dpll_solver ../examples/SAT/sudoku-4x4.cnf`
+- Nettoyage : `dune clean`
+
+**RÉSULTATS OBTENUS :**
+- Compilation : ✅ Sans erreurs ni warnings bloquants
+- Exécution sudoku-4x4.cnf : ✅ SAT avec modèle conforme au README
+- Tests unitaires : ✅ Tous les tests passent (simplifie, unitaire, pur, DPLL)
+- Exemples SAT/UNSAT : ✅ Résultats corrects sur tous les exemples testés
 
 ---
 
